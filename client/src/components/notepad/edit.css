@@ -1,0 +1,128 @@
+
+
+.editor-container {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: editor;
+}
+
+.responsive-toolbar {
+  display: flex;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: auto !important;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.responsive-toolbar > * {
+  flex-shrink: 0;
+}
+
+
+@container editor (max-width: 600px) {
+  .responsive-toolbar {
+    gap: 4px;
+    padding: 6px;
+  }
+}
+
+
+@container editor (max-width: 400px) {
+  .responsive-toolbar {
+    gap: 3px;
+    padding: 5px;
+  }
+}
+
+
+
+.dark-theme .mdxeditor-toolbar [role="combobox"] {
+  background-color: #1e1e1e !important;
+  color: #d4d4d4 !important;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+}
+
+
+.dark-theme .mdxeditor-toolbar [role="combobox"]:hover {
+  background-color: #333333 !important;
+}
+
+.dark-theme [role="listbox"] {
+  background-color: #252526 !important;
+  color: #d4d4d4 !important;
+  border: 1px solid #3c3c3c;
+}
+
+.dark-theme [role="option"] {
+  color: #d4d4d4 !important;
+}
+
+.dark-theme [role="option"]:hover {
+  background-color: #3e3e42 !important;
+}
+.mdxeditor-popup-container [role="tooltip"] {
+  background: #252526 !important;
+  color: #ffffff !important;
+  border: 1px solid #3c3c3c !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+
+
+.mdxeditor [contenteditable="true"] ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Ordered list */
+.mdxeditor [contenteditable="true"] ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* List items */
+.mdxeditor [contenteditable="true"] li {
+  /* display: list-item !important; */
+  padding-left: 0.25rem;
+}
+
+/* Nested unordered lists */
+.mdxeditor [contenteditable="true"] ul ul {
+  list-style-type: circle !important;
+}
+
+/* Nested ordered lists */
+.mdxeditor [contenteditable="true"] ol ol {
+  list-style-type: lower-alpha !important;
+}
+
+/* Checklist item layout */
+.mdxeditor [contenteditable="true"] li:has(input[type="checkbox"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Prevent checkbox from overlapping text */
+.mdxeditor [contenteditable="true"] li input[type="checkbox"] {
+  position: static !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* Keep text beside checkbox */
+.mdxeditor [contenteditable="true"] li:has(input[type="checkbox"]) > * {
+  flex: 1;
+  min-width: 0;
+}
